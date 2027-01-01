@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0a12" />
+  <title>Selamat Ulang Tahun, Talita Anastasya — 02.01.2008</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Ambient Texture & Dual Layer Interactive Canvases -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Mini Audio Player -->
+  <aside class="audio-pill" id="audio-pill" aria-label="Pemutar musik">
+    <button class="audio-btn" id="audio-toggle" type="button" aria-label="Putar atau jeda musik">
+      <span class="eq-bars" id="eq-bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+    </button>
+    <div class="audio-meta">
+      <span class="audio-title" id="audio-title">Nocturne untuk Talita Anastasya</span>
+      <span class="audio-sub" id="audio-sub">Ketuk untuk musik</span>
+    </div>
+  </aside>
+
+  <!-- Floating Chapter Navigation (Visible after gate opens) -->
+  <nav class="chapter-nav" id="chapter-nav" aria-label="Navigasi bagian">
+    <a href="#hero" data-nav="hero" title="Pembuka"><span></span></a>
+    <a href="#waktu" data-nav="waktu" title="Jejak Waktu"><span></span></a>
+    <a href="#kue" data-nav="kue" title="Tiup Lilin"><span></span></a>
+    <a href="#galeri" data-nav="galeri" title="Kenangan"><span></span></a>
+    <a href="#doa" data-nav="doa" title="19 Doa"><span></span></a>
+    <a href="#surat" data-nav="surat" title="Surat"><span></span></a>
+    <a href="#langit" data-nav="langit" title="Kembang Api"><span></span></a>
+  </nav>
+
+  <!-- =================================================================
+       CHAPTER 0: OPENING GATE (COUNTDOWN / ENVELOPE SEAL)
+       ================================================================= -->
+  <div class="gate-screen" id="gate-screen" role="dialog" aria-modal="true" aria-labelledby="gate-heading">
+    <div class="gate-inner">
+      <p class="gate-eyebrow" id="gate-eyebrow">02 · 01 · 2008 &nbsp;·&nbsp; EDISI SPESIAL</p>
+      <h1 class="gate-title" id="gate-heading">
+        <span class="gate-script">Untuk</span>
+        <span class="gate-name" id="gate-name">Talita Anastasya</span>
+      </h1>
+      <p class="gate-status" id="gate-status">Menghitung detik menuju hari spesialmu</p>
+
+      <!-- Live Countdown Box (shown when before birthday) -->
+      <div class="countdown-grid" id="countdown-grid" aria-live="polite">
+        <div class="cd-card">
+          <span class="cd-val" id="cd-days">00</span>
+          <span class="cd-lbl">Hari</span>
+        </div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-card">
+          <span class="cd-val" id="cd-hours">00</span>
+          <span class="cd-lbl">Jam</span>
+        </div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-card">
+          <span class="cd-val" id="cd-mins">00</span>
+          <span class="cd-lbl">Menit</span>
+        </div>
+        <div class="cd-sep" aria-hidden="true">:</div>
+        <div class="cd-card">
+          <span class="cd-val" id="cd-secs">00</span>
+          <span class="cd-lbl">Detik</span>
+        </div>
+      </div>
+
+      <!-- Birthday Ready Badge (shown on birthday / when previewed) -->
+      <div class="gate-ready-badge hidden" id="gate-ready-badge">
+        <span class="spark-dot"></span>
+        <span id="gate-ready-text">Waktunya merayakan usiamu yang ke-19</span>
+      </div>
+
+      <!-- Waiting Note (auto-opens at midnight — no early spoiler!) -->
+      <p class="gate-hint" id="gate-hint">
+        Kejutan akan terbuka otomatis tepat pukul 00:00 WIB ✨
+      </p>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MAIN EXPERIENCE
+       ================================================================= -->
+  <main class="page-content" id="page-content">
+    <!-- CHAPTER 1: HERO -->
+    <section class="section hero" id="hero">
+      <div class="hero-content reveal">
+        <div class="editorial-pill">
+          <span class="pill-dot"></span>
+          <span id="hero-eyebrow">02 · 01 · 2008 </span>
+        </div>
+
+        <p class="hero-script">Selamat Ulang Tahun,</p>
+        <h1 class="hero-title">
+          <span id="hero-name" class="shimmer-text">Talita Anastasya</span>
+        </h1>
+
+        <p class="hero-age-line">
+          Merayakan <strong id="hero-age">19</strong> tahun cahaya &amp; cerita sejak
+          <span id="hero-birthdate">2 Januari 2008</span>
+        </p>
+
+        <p class="hero-subtitle" id="hero-subtitle"></p>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <span>Gulir perlahan</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: JEJAK WAKTU (LIFE STATS) -->
+    <section class="section" id="waktu">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Bab I · Jejak Waktu</span>
+          <h2 class="section-title">Sudah sejauh ini kamu <em>bersinar</em></h2>
+          <p class="section-desc">
+            Dihitung langsung detik demi detik sejak
+            <span id="birth-date-inline">2 Januari 2008</span>.
+          </p>
+        </header>
+
+        <div class="time-ticker-card glass-card reveal">
+          <div class="ticker-grid">
+            <div class="ticker-item">
+              <span class="ticker-num" id="life-years">19</span>
+              <span class="ticker-lbl">Tahun</span>
+            </div>
+            <div class="ticker-item">
+              <span class="ticker-num" id="life-days">6.940</span>
+              <span class="ticker-lbl">Hari</span>
+            </div>
+            <div class="ticker-item">
+              <span class="ticker-num" id="life-hours">00</span>
+              <span class="ticker-lbl">Jam</span>
+            </div>
+            <div class="ticker-item">
+              <span class="ticker-num" id="life-mins">00</span>
+              <span class="ticker-lbl">Menit</span>
+            </div>
+            <div class="ticker-item">
+              <span class="ticker-num" id="life-secs">00</span>
+              <span class="ticker-lbl">Detik</span>
+            </div>
+          </div>
+          <p class="ticker-footnote">
+            Setiap detiknya adalah bagian dari perjalanan yang pantas kamu syukuri.
+          </p>
+        </div>
+
+        <div class="facts-grid reveal">
+          <article class="fact-card glass-card">
+            <span class="fact-icon" aria-hidden="true">♡</span>
+            <span class="fact-value" id="stat-heartbeats">—</span>
+            <span class="fact-label">Detak jantung (estimasi)</span>
+          </article>
+          <article class="fact-card glass-card">
+            <span class="fact-icon" aria-hidden="true">☾</span>
+            <span class="fact-value" id="stat-moons">—</span>
+            <span class="fact-label">Bulan purnama terlewati</span>
+          </article>
+          <article class="fact-card glass-card">
+            <span class="fact-icon" aria-hidden="true">✦</span>
+            <span class="fact-value" id="stat-orbit">—</span>
+            <span class="fact-label">Juta km mengelilingi matahari</span>
+          </article>
+        </div>
+
+        <div class="profile-chips reveal">
+          <div class="chip">
+            <span class="chip-k">Tanggal Lahir</span>
+            <span class="chip-v" id="chip-day">2 Januari 2008</span>
+          </div>
+          <div class="chip">
+            <span class="chip-k">Zodiak</span>
+            <span class="chip-v" id="chip-zodiac">Capricorn</span>
+          </div>
+          <div class="chip">
+            <span class="chip-k">Batu Lahir</span>
+            <span class="chip-v" id="chip-stone">Garnet</span>
+          </div>
+          <div class="chip">
+            <span class="chip-k">Bunga Lahir</span>
+            <span class="chip-v" id="chip-flower">Anyelir &amp; Snowdrop</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: INTERACTIVE CAKE & WISH LANTERN -->
+    <section class="section" id="kue">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Bab II · Permohonan</span>
+          <h2 class="section-title">Pejamkan mata, lalu <em>tiup lilinnya</em></h2>
+          <p class="section-desc">
+            Ketuk tiap lilin atau aktifkan mikrofon untuk meniupnya langsung.
+          </p>
+        </header>
+
+        <div class="cake-stage glass-card reveal">
+          <div class="wish-aurora" id="wish-aurora" aria-hidden="true"></div>
+
+          <!-- Artisanal 2-Tier CSS/SVG Birthday Cake -->
+          <div class="cake-wrapper" id="cake-wrapper" role="region" aria-label="Kue ulang tahun interaktif">
+            <div class="candles-row" id="candles-row">
+              <!-- Candles injected by app.js -->
+            </div>
+
+            <!-- Top Tier -->
+            <div class="cake-tier tier-top">
+              <div class="tier-frosting"></div>
+              <div class="drip-layer">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="tier-pearls">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <!-- Bottom Tier -->
+            <div class="cake-tier tier-bottom">
+              <div class="tier-frosting"></div>
+              <div class="drip-layer drip-bottom">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="tier-badge">
+                <span id="cake-badge-age">19</span>
+              </div>
+              <div class="tier-pearls pearls-bottom">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <!-- Plate -->
+            <div class="cake-plate"></div>
+            <div class="cake-shadow"></div>
+          </div>
+
+          <p class="cake-status" id="cake-status">
+            5 lilin masih menyala — siap membuat permohonan?
+          </p>
+
+          <div class="cake-controls">
+            <button class="btn-primary" id="mic-btn" type="button">
+              <span id="mic-btn-label">Gunakan Mikrofon</span>
+            </button>
+            <button class="btn-ghost hidden" id="relight-btn" type="button">
+              <span>Nyalakan Lagi</span>
+            </button>
+          </div>
+
+          <div class="mic-meter hidden" id="mic-meter" aria-live="polite">
+            <span class="mic-dot"></span>
+            <span class="mic-text">Tiuplah perlahan ke arah mikrofon…</span>
+            <div class="mic-bar">
+              <div class="mic-fill" id="mic-fill"></div>
+            </div>
+          </div>
+
+          <!-- Make a Wish Lantern Form (Unlocks once candles are out!) -->
+          <div class="wish-box hidden" id="wish-box">
+            <h3 class="wish-box-title">✨ Semua lilin sudah padam</h3>
+            <p class="wish-box-sub">
+              Tulis satu harapanmu untuk usia sembilan belas, lalu lepaskan menjadi lentera di langit malam.
+            </p>
+            <form id="wish-form" class="wish-form">
+              <input type="text" id="wish-input" maxlength="120"
+                placeholder="Contoh: Semoga tahun ini selalu sehat, tenang, dan bahagia…" autocomplete="off" required />
+              <button class="btn-primary" type="submit">
+                <span>Lepaskan Lentera</span>
+              </button>
+            </form>
+            <div class="released-wishes" id="released-wishes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: GALERI KENANGAN (POLAROID STACK) -->
+    <section class="section" id="galeri">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Bab III · Ruang Kenangan</span>
+          <h2 class="section-title">Satu bingkai untuk kenangan <em>favorit</em></h2>
+          <p class="section-desc">
+            Ketuk foto untuk melihat lebih dekat.
+          </p>
+        </header>
+
+        <div class="polaroid-grid reveal" id="polaroid-grid">
+          <!-- Featured photo / Polaroids rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: 19 DOA & ALASAN KECIL -->
+    <section class="section" id="doa">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Bab IV · Sembilan Belas Doa</span>
+          <h2 class="section-title">19 kartu kecil untuk usia <em>19 tahun</em></h2>
+          <p class="section-desc">
+            Ketuk setiap kartu untuk membuka satu doa tulus yang dirangkai khusus untuk hari ini.
+          </p>
+        </header>
+
+        <div class="wishes-toolbar reveal">
+          <span class="progress-pill" id="wishes-progress">0 / 19 terbuka</span>
+          <div class="wishes-actions">
+            <button class="btn-ghost btn-sm" id="reveal-all-wishes" type="button">Buka Semua</button>
+            <button class="btn-ghost btn-sm" id="reset-wishes" type="button">Tutup Lagi</button>
+          </div>
+        </div>
+
+        <div class="wishes-grid reveal" id="wishes-grid">
+          <!-- 19 Flip cards rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: WAX-SEALED LETTER -->
+    <section class="section" id="surat">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">Bab V · Surat Pribadi</span>
+          <h2 class="section-title">Sebuah pesan yang disimpan di balik <em>segel</em></h2>
+          <p class="section-desc">
+            Ketuk segel lilin untuk membuka amplop dan membaca suratnya.
+          </p>
+        </header>
+
+        <div class="envelope-stage reveal">
+          <!-- Closed Envelope -->
+          <div class="envelope" id="envelope">
+            <div class="env-back"></div>
+            <div class="env-flap"></div>
+            <div class="env-front"></div>
+            <div class="env-address">
+              <span class="env-to">Kepada Yth.</span>
+              <span class="env-recipient" id="env-recipient">Talita Anastasya</span>
+              <span class="env-date">Salagedang</span>
+            </div>
+            <button class="env-seal" id="open-letter-btn" type="button" aria-label="Buka segel surat">
+              <span id="env-monogram">TA</span>
+            </button>
+            <span class="env-hint">Ketuk segel untuk membuka</span>
+          </div>
+
+          <!-- Unfolded Stationery Letter -->
+          <article class="letter-paper hidden" id="letter-paper" aria-live="polite">
+            <div class="letter-top-row">
+              <span class="letter-stamp">02 · 01 · 2027</span>
+              <button class="letter-skip" id="letter-skip-btn" type="button">Tampilkan semua</button>
+            </div>
+            <h3 class="letter-title" id="letter-title"></h3>
+            <p class="letter-greeting" id="letter-greeting"></p>
+            <div class="letter-body" id="letter-body"></div>
+            <div class="letter-signature hidden" id="letter-signature">
+              <span id="letter-signoff"></span>
+              <strong id="letter-sender"></strong>
+            </div>
+            <div class="letter-actions hidden" id="letter-actions">
+              <button class="btn-ghost btn-sm" id="close-letter-btn" type="button">Lipat Amplop</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7: INTERACTIVE FIREWORKS SKY FINALE -->
+    <section class="section sky-finale" id="langit">
+      <div class="container finale-inner reveal">
+        <span class="section-kicker">Bab Penutup · Langit Malam</span>
+        <h2 class="section-title">Ketuk di mana saja untuk menyalakan <em>kembang api</em></h2>
+        <p class="section-desc">
+          Selamat ulang tahun ke-19, <span id="finale-name">Talita Anastasya</span>.
+          Semoga setiap malam yang gelap selalu punya cahayanya sendiri untukmu.
+        </p>
+
+        <div class="finale-actions">
+          <button class="btn-primary" id="finale-show-btn" type="button">
+            <span>Pertunjukan Kembang Api</span>
+          </button>
+          <button class="btn-ghost" id="scroll-top-btn" type="button">
+            <span>Kembali ke Atas ↑</span>
+          </button>
+        </div>
+
+        <footer class="site-footer">
+          <p>Dirangkai khusus untuk <strong>Birthday</strong> <span id="footer-name">Talita Anastasya</span></p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Polaroid Lightbox Modal -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Detail foto kenangan">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Tutup pratinjau">×</button>
+    <div class="lightbox-card" id="lightbox-card">
+      <div class="lightbox-media" id="lightbox-media"></div>
+      <div class="lightbox-meta">
+        <span class="lightbox-date" id="lightbox-date"></span>
+        <h3 class="lightbox-title" id="lightbox-title"></h3>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="audio.js"></script>
+  <script src="canvas-fx.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
